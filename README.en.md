@@ -1,0 +1,53 @@
+# board-talk
+
+**A Claude Code skill for talking things through with Claude on a whiteboard, not in long chat messages.** [日本語](README.md)
+
+It starts with one question on the board. Comment on whatever catches your eye, and Claude answers by growing a branch from that spot. The answer takes the shape that fits it: a node, a diagram, a table, a sketch, or an embedded document. Chat gets one line.
+
+## Who it is for
+
+- You find long chat replies tiring to read.
+- As a discussion grows, you lose track of which point came from where.
+- You think better with diagrams and tables than with prose.
+
+## Requirements
+
+- Claude Code
+- Access to Claude whiteboards (the Whiteboard artifact type)
+
+## Install
+
+```bash
+claude plugin marketplace add s-kojima1227/board-talk
+```
+
+```bash
+claude plugin install board-talk@board-talk
+```
+
+## How to use it
+
+1. Tell Claude: "Let's discuss this on a board: (your topic)."
+2. Claude creates a board and puts one opening question on it.
+3. Comment on any part of the board and send it to Claude. The answer branches out from that spot.
+4. Repeat. When an area gets crowded, select it and comment "tidy this up."
+
+## What the skill asks of Claude
+
+The full text is in [skills/board-talk/SKILL.md](skills/board-talk/SKILL.md). It is written in Japanese; Claude follows it in whatever language you use.
+
+- Start small: one question first.
+- Connect the exchange with branches, so each answer grows from the comment it responds to.
+- Choose the shape of each answer on the spot: a diagram, a table or a sketch when that says it better.
+- Never rewrite what has been drawn. Corrections and decisions go on new branches.
+- Reply in chat with one line.
+- Do any research without making you leave the board.
+
+## How it differs from similar tools
+
+- Tools that branch an AI conversation on a canvas (Obsidian plugins, Flowith and others) answer with text nodes. board-talk chooses the shape of each answer to fit its content.
+- Diagramming integrations (Excalidraw, tldraw, FigJam, Miro and others) are for making diagrams, and the conversation stays in chat. With board-talk, the conversation itself happens on the board.
+
+## License
+
+[MIT](LICENSE)
