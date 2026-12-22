@@ -1,6 +1,10 @@
-# board-talk
+<h1 align="center">board-talk</h1>
 
-**Claude との相談を、チャットの長文ではなく、ホワイトボードの上で進めるためのスキルです。** [English](README.en.md)
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a> <img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757" alt="Claude Code plugin"> <img src="https://img.shields.io/badge/version-0.1.0-brightgreen" alt="version 0.1.0"></p>
+
+<p align="center"><strong>Claude との相談を、チャットの長文ではなく、ホワイトボードの上で。</strong><br><a href="README.en.md">English</a></p>
+
+<p align="center"><img src="images/hero-ja.svg" width="100%" alt="board-talk のボードのイメージ。問いから、利用者のコメントと Claude の答えが枝で伸びている"></p>
 
 問いを 1 つボードに置くところから始まります。気になったところにコメントすると、Claude がそこから枝を伸ばして答えます。答えは、中身に合わせて、ノード、図、表、スケッチ、埋め込みのドキュメントなどの形になります。チャットに返ってくるのは 1 行だけです。
 
@@ -17,11 +21,10 @@
 
 ## 入れ方
 
-```bash
-claude plugin marketplace add s-kojima1227/board-talk
-```
+Claude Code のプラグインとして入れます。2 行で終わります。初期設定は要りません。
 
 ```bash
+claude plugin marketplace add s-kojima1227/board-talk
 claude plugin install board-talk@board-talk
 ```
 

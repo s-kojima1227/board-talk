@@ -1,6 +1,10 @@
-# board-talk
+<h1 align="center">board-talk</h1>
 
-**A Claude Code skill for talking things through with Claude on a whiteboard, not in long chat messages.** [日本語](README.md)
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a> <img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757" alt="Claude Code plugin"> <img src="https://img.shields.io/badge/version-0.1.0-brightgreen" alt="version 0.1.0"></p>
+
+<p align="center"><strong>Talk things through with Claude on a whiteboard, not in long chat messages.</strong><br><a href="README.md">日本語</a></p>
+
+<p align="center"><img src="images/hero-en.svg" width="100%" alt="What a board-talk board looks like: your comments and Claude's answers branch out from one question"></p>
 
 It starts with one question on the board. Comment on whatever catches your eye, and Claude answers by growing a branch from that spot. The answer takes the shape that fits it: a node, a diagram, a table, a sketch, or an embedded document. Chat gets one line.
 
@@ -17,11 +21,10 @@ It starts with one question on the board. Comment on whatever catches your eye, 
 
 ## Install
 
-```bash
-claude plugin marketplace add s-kojima1227/board-talk
-```
+Install it as a Claude Code plugin. Two lines, no setup.
 
 ```bash
+claude plugin marketplace add s-kojima1227/board-talk
 claude plugin install board-talk@board-talk
 ```
 
