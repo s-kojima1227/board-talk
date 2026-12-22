@@ -1,10 +1,12 @@
-<h1 align="center">board-talk</h1>
+<h1 align="center"><img src="images/logo.svg" width="88" alt=""><br>board-talk</h1>
 
 <p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a> <img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757" alt="Claude Code plugin"> <img src="https://img.shields.io/badge/version-0.1.0-brightgreen" alt="version 0.1.0"></p>
 
 <p align="center"><strong>Talk things through with Claude on a whiteboard, not in long chat messages.</strong><br><a href="README.md">日本語</a></p>
 
-<p align="center"><img src="images/hero-en.svg" width="100%" alt="What a board-talk board looks like: your comments and Claude's answers branch out from one question"></p>
+<p align="center"><img src="images/hero-en.svg" width="100%" alt="An illustration of board-talk in use: one-line replies in chat on the left; on the whiteboard, a table and a diagram branching out from one question"></p>
+
+<p align="center"><sub>An illustration, not a screenshot. The real app differs in detail.</sub></p>
 
 It starts with one question on the board. Comment on whatever catches your eye, and Claude answers by growing a branch from that spot. The answer takes the shape that fits it: a node, a diagram, a table, a sketch, or an embedded document. Chat gets one line.
 
