@@ -1,4 +1,4 @@
-<h1 align="center"><img src="images/logo.svg" width="88" alt=""><br>board-talk</h1>
+<h1 align="center"><img src="images/logo.png" width="420" alt="board-talk"></h1>
 
 <p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a> <img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757" alt="Claude Code plugin"> <img src="https://img.shields.io/badge/version-0.1.0-brightgreen" alt="version 0.1.0"></p>
 
