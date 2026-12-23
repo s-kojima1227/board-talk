@@ -10,6 +10,8 @@
 
 It starts with one starting point on the board: a question, a topic, or a half-formed idea. Comment on whatever catches your eye, and Claude answers by growing a branch from that spot. The answer takes the shape that fits it: a node, a diagram, a table, a sketch, or an embedded document. Chat gets one line.
 
+The story behind it, and what changed after using it, is in this article (in Japanese): [zenn.dev/handy_inc/articles/board-talk-intro](https://zenn.dev/handy_inc/articles/board-talk-intro)
+
 ## Who it is for
 
 - You find long chat replies tiring to read.
