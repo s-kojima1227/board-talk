@@ -43,12 +43,11 @@ claude plugin install board-talk@board-talk
 
 You can register a preference of the form "for this kind of request, draw it this way" as a pattern. For example: "compare options in a table", "show steps as a left-to-right flow", or "color what was verified differently from what was not". board-talk is only the base that holds the rules of the conversation; how each kind of task is drawn is yours to add.
 
-There is no fixed procedure for registering. Ask Claude while you talk on the board.
+board-talk provides only the three things below. How you decide what goes into a pattern, and when and how you register it, is up to you.
 
-- In words: "When comparing options, always use a table and color the recommended row. Save this as a pattern."
-- By drawing: comment on a drawing you like, "save this way of drawing as a pattern."
+**1. The shape of a pattern**
 
-A pattern has three fields, all required.
+Three fields, all required.
 
 | Field | Content |
 | --- | --- |
@@ -56,7 +55,13 @@ A pattern has three fields, all required.
 | `when` | When to use it |
 | `how` | How to draw it (layout, what colors mean, what "done" looks like) |
 
-Once registered, matching requests are drawn with that pattern from the next board conversation on. Listing, removing and changing patterns are also done by asking Claude on the board.
+**2. A script to register, list, show and remove**
+
+[skills/board-talk/scripts/patterns.py](skills/board-talk/scripts/patterns.py). It refuses a pattern with an empty required field. Once the skill is loaded, Claude can run this script without a permission prompt.
+
+**3. Loading**
+
+When a board conversation starts, the registered patterns are loaded. A request that matches a pattern's `when` is drawn following its `how`.
 
 Patterns are saved in one of two places. If both have the same name, the project one wins.
 
