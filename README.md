@@ -62,9 +62,18 @@ board-talk が用意するのは、次の 3 つだけです。パターンの中
 | `when` | いつ使うか |
 | `how` | 描き方（並べ方、色の意味、終わりの形など） |
 
+1 つのパターンは 1 つのフォルダです。文章だけでは決めきれないときは、描くスクリプトや見本の図などを、同じフォルダに置けます。
+
+```
+patterns/
+  進み具合/
+    pattern.json   … name・when・how
+    board.py       … 一緒に置いたファイル（なくてもよい）
+```
+
 **2. 登録・一覧・表示・削除のスクリプト**
 
-[skills/board-talk/scripts/patterns.py](skills/board-talk/scripts/patterns.py) です。必須の項目が空のものは登録を断ります。スキルを読み込んだ Claude は、このスクリプトを確認なしで実行できます。
+[skills/board-talk/scripts/patterns.py](skills/board-talk/scripts/patterns.py) です。必須の項目が空のものは登録を断ります。スキルを読み込んだ Claude は、このスクリプトを確認なしで実行できます。パターンと一緒に置いたスクリプトは対象外で、動かすときは Claude Code のふつうの許可の手順になります。
 
 **3. 読み込み**
 

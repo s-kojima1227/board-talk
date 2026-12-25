@@ -3,15 +3,22 @@
 
 呼ぶのは利用者ではなく、利用者のエージェント（Claude）。
 入出力は JSON。必須の項目が欠けていれば保存しない。
+
+1 つのパターンは 1 つのフォルダで、`<name>/pattern.json` に 3 つの項目を持つ。
+フォルダには、描くスクリプトや見本など、好きなファイルを一緒に置ける（同梱ファイル）。
+`<name>.json` だけの古い形も読める。
 """
 import argparse
 import json
 import os
+import shutil
 import sys
 from pathlib import Path
 
 REQUIRED = ("name", "when", "how")
 SCOPES = ("user", "project")
+META = "pattern.json"
+SHOWN = 20  # 読み込みのときに名前を出す同梱ファイルの数
 
 
 def dirs(data_dir):
@@ -31,10 +38,31 @@ def check(obj):
     missing = [k for k in REQUIRED if not isinstance(obj.get(k), str) or not obj[k].strip()]
     if missing:
         return {"error": "missing_field", "fields": missing}
-    name = obj["name"].strip()
-    if name.startswith(".") or any(c in name for c in '/\\:\0\n'):
+    return check_name(obj["name"].strip())
+
+
+def check_name(name):
+    """フォルダ名に使えれば None。置き場所の外を指す名前を断る。"""
+    if not name or name.startswith(".") or any(c in name for c in '/\\:\0\n'):
         return {"error": "invalid_name", "name": name}
     return None
+
+
+def find(folder, name):
+    """登録済みなら pattern の JSON のパス。フォルダの形を、古い形より優先する。"""
+    for f in (folder / name / META, folder / f"{name}.json"):
+        if f.is_file():
+            return f
+    return None
+
+
+def bundled(meta):
+    """同梱ファイルの相対パス。古い形には無い。"""
+    if meta.name != META:
+        return []
+    root = meta.parent
+    return sorted(str(f.relative_to(root)) for f in root.rglob("*")
+                  if not f.is_dir() and f != meta and f.name != ".DS_Store" and "__pycache__" not in f.parts)
 
 
 def read_all(d):
@@ -44,7 +72,7 @@ def read_all(d):
         folder = d[scope]
         if not folder.is_dir():
             continue
-        for f in sorted(folder.glob("*.json")):
+        for f in sorted(folder.glob(f"*/{META}")) + sorted(folder.glob("*.json")):
             try:
                 obj = json.loads(f.read_text(encoding="utf-8"))
             except Exception:
@@ -59,7 +87,7 @@ def read_all(d):
                 continue
             seen.add(name)
             good.append({"name": name, "when": obj["when"].strip(), "how": obj["how"].strip(),
-                         "scope": scope, "path": str(f)})
+                         "scope": scope, "path": str(f), "files": bundled(f)})
     return good, bad
 
 
@@ -80,22 +108,25 @@ def cmd_register(d, args):
     if scope not in SCOPES:
         out({"ok": False, "error": "invalid_scope", "allowed": list(SCOPES)}, 1)
     name = obj["name"].strip()
-    path = d[scope] / f"{name}.json"
-    if path.exists() and obj.get("overwrite") is not True:
+    old = find(d[scope], name)
+    if old and obj.get("overwrite") is not True:
         try:
-            current = json.loads(path.read_text(encoding="utf-8"))
+            current = json.loads(old.read_text(encoding="utf-8"))
         except Exception:
             current = None
-        out({"ok": False, "error": "already_exists", "path": str(path), "current": current}, 1)
+        out({"ok": False, "error": "already_exists", "path": str(old), "current": current}, 1)
+    path = d[scope] / name / META
     path.parent.mkdir(parents=True, exist_ok=True)
     body = {k: obj[k].strip() for k in REQUIRED}
     path.write_text(json.dumps(body, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    out({"ok": True, "path": str(path), "scope": scope})
+    if old and old != path:
+        old.unlink()
+    out({"ok": True, "path": str(path), "dir": str(path.parent), "files": bundled(path), "scope": scope})
 
 
 def cmd_list(d, args):
     good, bad = read_all(d)
-    out({"ok": True, "patterns": [{k: p[k] for k in ("name", "when", "scope", "path")} for p in good],
+    out({"ok": True, "patterns": [{k: p[k] for k in ("name", "when", "scope", "path", "files")} for p in good],
          "broken": bad})
 
 
@@ -110,11 +141,21 @@ def cmd_show(d, args):
 def cmd_remove(d, args):
     if args.scope not in SCOPES:
         out({"ok": False, "error": "invalid_scope", "allowed": list(SCOPES)}, 1)
-    path = d[args.scope] / f"{args.name}.json"
-    if not path.exists():
-        out({"ok": False, "error": "not_found", "path": str(path)}, 1)
-    path.unlink()
-    out({"ok": True, "removed": str(path)})
+    problem = check_name(args.name)
+    if problem:
+        out({"ok": False, **problem}, 1)
+    path = find(d[args.scope], args.name)
+    if not path:
+        out({"ok": False, "error": "not_found", "path": str(d[args.scope] / args.name)}, 1)
+    files = bundled(path)
+    if files and not args.with_files:
+        out({"ok": False, "error": "has_files", "dir": str(path.parent), "files": files}, 1)
+    target = path if path.name != META else path.parent
+    if target.is_dir() and not target.is_symlink():
+        shutil.rmtree(target)
+    else:
+        target.unlink()
+    out({"ok": True, "removed": str(target), "files": files})
 
 
 def cmd_load(d, args):
@@ -130,6 +171,9 @@ def cmd_load(d, args):
         print(f"### {p['name']}")
         print(f"いつ使う：{p['when']}")
         print(p["how"])
+        if p["files"]:
+            more = f" ほか {len(p['files']) - SHOWN} 個" if len(p["files"]) > SHOWN else ""
+            print(f"同梱ファイル（{Path(p['path']).parent}）：{', '.join(p['files'][:SHOWN])}{more}")
         print()
     for b in bad:
         print(f"（壊れていて読み込まなかったパターン：{b['path']} 理由：{b['error']}）")
@@ -143,6 +187,7 @@ def main():
     sub.add_parser("list")
     s = sub.add_parser("show"); s.add_argument("name")
     r = sub.add_parser("remove"); r.add_argument("name"); r.add_argument("scope")
+    r.add_argument("--with-files", action="store_true", help="同梱ファイルごと消す")
     sub.add_parser("load")
     args = ap.parse_args()
     d = dirs(args.data_dir)

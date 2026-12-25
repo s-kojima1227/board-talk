@@ -62,9 +62,18 @@ Three fields, all required.
 | `when` | When to use it |
 | `how` | How to draw it (layout, what colors mean, what "done" looks like) |
 
+Each pattern is a folder. When words alone are not enough, put a drawing script, a sample image or anything else in the same folder.
+
+```
+patterns/
+  progress/
+    pattern.json   … name, when, how
+    board.py       … files kept with the pattern (optional)
+```
+
 **2. A script to register, list, show and remove**
 
-[skills/board-talk/scripts/patterns.py](skills/board-talk/scripts/patterns.py). It refuses a pattern with an empty required field. Once the skill is loaded, Claude can run this script without a permission prompt.
+[skills/board-talk/scripts/patterns.py](skills/board-talk/scripts/patterns.py). It refuses a pattern with an empty required field. Once the skill is loaded, Claude can run this script without a permission prompt. Scripts kept inside a pattern are not covered: running one goes through Claude Code's usual permission flow.
 
 **3. Loading**
 
