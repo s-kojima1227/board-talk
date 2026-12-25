@@ -1,6 +1,6 @@
 <h1 align="center"><img src="images/logo.png" width="420" alt="board-talk"></h1>
 
-<p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a> <img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757" alt="Claude Code plugin"> <img src="https://img.shields.io/badge/version-0.1.0-brightgreen" alt="version 0.1.0"></p>
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a> <img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757" alt="Claude Code plugin"> <img src="https://img.shields.io/badge/version-0.2.0-brightgreen" alt="version 0.2.0"></p>
 
 <p align="center"><strong>Talk things through with Claude on a whiteboard, not in long chat messages.</strong><br><a href="README.md">日本語</a></p>
 
@@ -34,6 +34,8 @@ claude plugin install board-talk@board-talk
 
 ## How to use it
 
+<p align="center"><img src="images/usage-en.svg" width="100%" alt="How to use it, in four panels: ask in chat, one starting point appears, comment and a branch grows, repeat and tidy up when messy"></p>
+
 1. Tell Claude: "Let's discuss this on a board: (your topic)."
 2. Claude creates a board and puts one starting point on it.
 3. Comment on any part of the board and send it to Claude. The answer branches out from that spot.
@@ -43,7 +45,12 @@ claude plugin install board-talk@board-talk
 
 You can register a preference of the form "for this kind of request, draw it this way" as a pattern. For example: "compare options in a table", "show steps as a left-to-right flow", or "color what was verified differently from what was not". board-talk is only the base that holds the rules of the conversation; how each kind of task is drawn is yours to add.
 
+<p align="center"><img src="images/patterns-en.svg" width="100%" alt="How patterns work: register name, when and how; they are loaded when a board talk starts; a request is matched against when; Claude draws the way how says. Stored as personal or project patterns"></p>
+
 board-talk provides only the three things below. How you decide what goes into a pattern, and when and how you register it, is up to you.
+
+<details>
+<summary>Details (the shape of a pattern, the script, where patterns are saved)</summary>
 
 **1. The shape of a pattern**
 
@@ -69,6 +76,8 @@ Patterns are saved in one of two places. If both have the same name, the project
 - Project: `<repository>/.claude/board-talk/patterns/` (commit it to share with your team)
 
 The script that manages patterns runs on Python 3. Without Python 3, board-talk works without patterns.
+
+</details>
 
 ## What the skill asks of Claude
 

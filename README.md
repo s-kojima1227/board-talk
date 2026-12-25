@@ -1,6 +1,6 @@
 <h1 align="center"><img src="images/logo.png" width="420" alt="board-talk"></h1>
 
-<p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a> <img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757" alt="Claude Code plugin"> <img src="https://img.shields.io/badge/version-0.1.0-brightgreen" alt="version 0.1.0"></p>
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a> <img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757" alt="Claude Code plugin"> <img src="https://img.shields.io/badge/version-0.2.0-brightgreen" alt="version 0.2.0"></p>
 
 <p align="center"><strong>Claude との相談を、チャットの長文ではなく、ホワイトボードの上で。</strong><br><a href="README.en.md">English</a></p>
 
@@ -34,6 +34,8 @@ claude plugin install board-talk@board-talk
 
 ## 使い方
 
+<p align="center"><img src="images/usage-ja.svg" width="100%" alt="使い方の 4 コマ。チャットで頼む、出発点が 1 つ置かれる、コメントすると枝が伸びる、繰り返して散らかったら整理する"></p>
+
 1. Claude に「ボードで相談したい：（相談したいこと）」と言います。
 2. Claude がボードを作り、話の出発点を 1 つ置きます。
 3. ボードの気になったところにコメントして、Claude に送ります。答えは、その場所から枝で伸びます。
@@ -43,7 +45,12 @@ claude plugin install board-talk@board-talk
 
 「こういう依頼のときは、こう描いてほしい」という好みを、パターンとして登録できます。たとえば「案を比べるときは表にする」「手順を聞いたときは左から右への流れ図にする」「調べた結果は、確かめたことと確かめていないことを色で分ける」のようなものです。board-talk は対話の決まりだけを持つ土台で、題材ごとの描き方は、使う人が足していきます。
 
+<p align="center"><img src="images/patterns-ja.svg" width="100%" alt="パターンのしくみ。name・when・how を登録する、対話の最初に読み込む、依頼が when に合うか見る、how のとおりに描く。保存先は自分用とプロジェクト用"></p>
+
 board-talk が用意するのは、次の 3 つだけです。パターンの中身をどう決めるか、いつどうやって登録するかは、使う人に任せています。
+
+<details>
+<summary>くわしく（パターンの形、スクリプト、保存される場所）</summary>
 
 **1. パターンの形**
 
@@ -69,6 +76,8 @@ board-talk が用意するのは、次の 3 つだけです。パターンの中
 - プロジェクト用：`<リポジトリ>/.claude/board-talk/patterns/`（リポジトリに入れて、チームで共有できます）
 
 パターンを扱うスクリプトは Python 3 で動きます。Python 3 がない環境では、パターンなしで動きます。
+
+</details>
 
 ## 進め方の決まり
 
