@@ -39,6 +39,37 @@ claude plugin install board-talk@board-talk
 3. Comment on any part of the board and send it to Claude. The answer branches out from that spot.
 4. Repeat. When an area gets crowded, select it and comment "tidy this up."
 
+## Register your own patterns
+
+You can register a preference of the form "for this kind of request, draw it this way" as a pattern. For example: "compare options in a table", "show steps as a left-to-right flow", or "color what was verified differently from what was not". board-talk is only the base that holds the rules of the conversation; how each kind of task is drawn is yours to add.
+
+board-talk provides only the three things below. How you decide what goes into a pattern, and when and how you register it, is up to you.
+
+**1. The shape of a pattern**
+
+Three fields, all required.
+
+| Field | Content |
+| --- | --- |
+| `name` | What to call it |
+| `when` | When to use it |
+| `how` | How to draw it (layout, what colors mean, what "done" looks like) |
+
+**2. A script to register, list, show and remove**
+
+[skills/board-talk/scripts/patterns.py](skills/board-talk/scripts/patterns.py). It refuses a pattern with an empty required field. Once the skill is loaded, Claude can run this script without a permission prompt.
+
+**3. Loading**
+
+When a board conversation starts, the registered patterns are loaded. A request that matches a pattern's `when` is drawn following its `how`.
+
+Patterns are saved in one of two places. If both have the same name, the project one wins.
+
+- Personal: the plugin's data directory (kept across plugin updates; removed when the plugin is uninstalled)
+- Project: `<repository>/.claude/board-talk/patterns/` (commit it to share with your team)
+
+The script that manages patterns runs on Python 3. Without Python 3, board-talk works without patterns.
+
 ## What the skill asks of Claude
 
 The full text is in [skills/board-talk/SKILL.md](skills/board-talk/SKILL.md). It is written in Japanese; Claude follows it in whatever language you use.
