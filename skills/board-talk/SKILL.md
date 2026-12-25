@@ -90,7 +90,7 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/patterns.py" --data-dir "${CLAUDE_PLUGIN_DA
 `register` には、次の形の JSON を 1 つの引数として渡す。`name`、`when`、`how` は必須で、空だと断られる。
 
 ```json
-{"name": "リリース", "when": "リリースを頼まれたとき", "how": "- 左から右へ：マージ → dev で確認 → 本番へ\n- 緑：済み　グレー：待ち", "scope": "user"}
+{"name": "<呼び名>", "when": "<どんな依頼のときに使うか>", "how": "<描き方。複数行なら \n でつなぐ>", "scope": "user"}
 ```
 
 `scope` は `user`（自分用。省くとこちら）か `project`（いまのプロジェクトの `.claude/board-talk/patterns/`。同じ名前があれば、こちらが優先される）。同じ名前がすでにあると断られ、今の中身が返る。上書きするときだけ `"overwrite": true` を足す。

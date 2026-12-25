@@ -41,12 +41,12 @@ claude plugin install board-talk@board-talk
 
 ## Register your own patterns
 
-You can register a preference such as "when I ask for a release, always draw it this way" as a pattern. board-talk is only the base that holds the rules of the conversation; how each kind of task is drawn is yours to add.
+You can register a preference of the form "for this kind of request, draw it this way" as a pattern. For example: "compare options in a table", "show steps as a left-to-right flow", or "color what was verified differently from what was not". board-talk is only the base that holds the rules of the conversation; how each kind of task is drawn is yours to add.
 
 There is no fixed procedure for registering. Ask Claude while you talk on the board.
 
-- In words: "When I ask for a release, draw three stages left to right, and make finished ones green. Save this as a pattern."
-- By drawing: comment on a drawing you like, "make this the pattern for releases."
+- In words: "When comparing options, always use a table and color the recommended row. Save this as a pattern."
+- By drawing: comment on a drawing you like, "save this way of drawing as a pattern."
 
 A pattern has three fields, all required.
 
