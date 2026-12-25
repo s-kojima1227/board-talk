@@ -77,7 +77,7 @@ patterns/
 
 **3. Loading**
 
-When a board conversation starts, the registered patterns are loaded. A request that matches a pattern's `when` is drawn following its `how`.
+When a board conversation starts, the registered patterns are loaded. A pattern registered in the middle of a conversation is used from the next answer. A request that matches a pattern's `when` is drawn following its `how`.
 
 Patterns are saved in one of two places. If both have the same name, the project one wins.
 
