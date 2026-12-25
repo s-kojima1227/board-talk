@@ -1,7 +1,7 @@
 {
   "name": "board-talk",
   "description": "Talk things through with Claude on a whiteboard: comment anywhere, and the answer branches out from that spot as a node, diagram, table or sketch.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "s-kojima1227",
     "url": "https://github.com/s-kojima1227"

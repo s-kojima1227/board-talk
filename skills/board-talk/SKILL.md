@@ -1,6 +1,9 @@
 ---
 name: board-talk
 description: Claude との議論を、チャットの文章ではなくホワイトボード Artifact の上で、視覚的に進めたい人のためのスキル。「ボードで相談したい」「ホワイトボードで議論したい」「ボードに描いて答えて」「チャットで長文を読みたくない」と言われたとき、対話に使っているボードにコメントが届いたとき、そのボードで対話している間にチャットで問いを受けたときは、利用者がスキル名を言わなくても必ず使う。図を 1 枚描くだけの単発の依頼には使わない。
+allowed-tools:
+  - Bash(sh "${CLAUDE_SKILL_DIR}/scripts/load.sh" *)
+  - Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/patterns.py" *)
 ---
 
 # ボードで対話する
@@ -60,6 +63,39 @@ description: Claude との議論を、チャットの文章ではなくホワイ
 ## 利用者の指示に従う
 
 まとめを残すか、ボードの外に何かを作るか、どこまで確かめるかなど、進め方についての希望は、利用者がその場で言う。言われたら従う。このスキルでは決めない。
+
+## 登録されているパターン
+
+利用者は、特定の依頼のときの描き方を「パターン」として登録できる。パターンには 3 つの項目がある。
+
+- `name`：呼び名
+- `when`：いつ使うか
+- `how`：描き方（並べ方、色の意味、終わりの形など）
+
+いま登録されているパターン：
+
+!`sh "${CLAUDE_SKILL_DIR}/scripts/load.sh" "${CLAUDE_PLUGIN_DATA}"`
+
+依頼がパターンの `when` に合うときは、その `how` に従って描く。対話の進め方は、パターンがあっても変わらない。上の一覧が空のときや、読み込めなかったと書かれているときは、パターンなしで進める。
+
+パターンの登録・一覧・削除を頼まれたら、次のコマンドを使う。結果は JSON で返る。確認なしで実行できるのはこの形だけなので、変数に入れたり、ほかのコマンドとつないだりせず、この形のまま打つ。
+
+```bash
+python3 "${CLAUDE_SKILL_DIR}/scripts/patterns.py" --data-dir "${CLAUDE_PLUGIN_DATA}" register '<JSON>'
+python3 "${CLAUDE_SKILL_DIR}/scripts/patterns.py" --data-dir "${CLAUDE_PLUGIN_DATA}" list
+python3 "${CLAUDE_SKILL_DIR}/scripts/patterns.py" --data-dir "${CLAUDE_PLUGIN_DATA}" show <name>
+python3 "${CLAUDE_SKILL_DIR}/scripts/patterns.py" --data-dir "${CLAUDE_PLUGIN_DATA}" remove <name> <scope>
+```
+
+`register` には、次の形の JSON を 1 つの引数として渡す。`name`、`when`、`how` は必須で、空だと断られる。
+
+```json
+{"name": "リリース", "when": "リリースを頼まれたとき", "how": "- 左から右へ：マージ → dev で確認 → 本番へ\n- 緑：済み　グレー：待ち", "scope": "user"}
+```
+
+`scope` は `user`（自分用。省くとこちら）か `project`（いまのプロジェクトの `.claude/board-talk/patterns/`。同じ名前があれば、こちらが優先される）。同じ名前がすでにあると断られ、今の中身が返る。上書きするときだけ `"overwrite": true` を足す。
+
+スクリプトが断ったときは、返ってきた理由をボードで伝える。3 つの項目の中身をどう決めるか（文章で渡す、図を描きながら決める、など）は、利用者の進め方に合わせる。このスキルでは決めない。
 
 ## 道具の使い方
 
